@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechDrop para empresas · Adherí tu empresa sin costo</title>
+<meta name="description" content="TechDrop es la tienda de tecnología exclusiva para colaboradores de empresas adheridas. Sumá a tu empresa sin costo.">
+<meta property="og:title" content="TechDrop para empresas">
+<meta property="og:description" content="El beneficio tecnológico para tu equipo. Sin costo para tu empresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul: #26348C;
+    --azul-osc: #1c2770;
+    --celeste: #2DAAE2;
+    --celeste-osc: #1d93c9;
+    --tinta: #1a1f3d;
+    --gris: #5d6385;
+    --linea: #d9dcec;
+    --fondo: #f4f6fc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    color: var(--tinta);
+    background: var(--fondo);
+    line-height: 1.5;
+  }
+  .hero {
+    background: var(--azul);
+    color: #fff;
+    padding: 28px 20px 96px;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  .logo { height: 34px; display: block; }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  h1 {
+    font-weight: 900;
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+    text-transform: lowercase;
+  }
+  h1 span { color: var(--celeste); }
+  .bajada { font-size: 19px; opacity: .92; margin: 0 0 28px; max-width: 34ch; }
+  .pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .pasos li { display: flex; gap: 14px; align-items: flex-start; }
+  .num {
+    flex: 0 0 34px; height: 34px; border-radius: 50%;
+    background: var(--celeste); color: #fff;
+    font-weight: 900; display: grid; place-items: center;
+  }
+  .pasos b { display: block; font-size: 17px; }
+  .pasos small { opacity: .8; font-size: 15px; }
+
+  .card {
+    background: #fff;
+    color: var(--tinta);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(15, 22, 70, .25);
+    margin-bottom: -72px;
+  }
+  .card h2 { margin: 0 0 4px; font-weight: 900; font-size: 24px; text-transform: lowercase; color: var(--azul); }
+  .card p.sub { margin: 0 0 20px; color: var(--gris); font-size: 15px; }
+  .fila { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: block; font-weight: 700; font-size: 14px; margin: 0 0 4px; }
+  label .opc { font-weight: 400; color: var(--gris); }
+  .campo { margin-bottom: 14px; }
+  input, select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 16px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--linea);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--tinta);
+  }
+  textarea { min-height: 80px; resize: vertical; }
+  input:focus, select:focus, textarea:focus {
+    outline: none; border-color: var(--celeste);
+    box-shadow: 0 0 0 3px rgba(45, 170, 226, .2);
+  }
+  .oculto { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .acepto { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--gris); margin: 4px 0 18px; }
+  .acepto input { width: auto; margin-top: 4px; }
+  button {
+    width: 100%;
+    font: inherit; font-weight: 900; font-size: 18px;
+    padding: 14px;
+    border: 0; border-radius: 12px;
+    background: var(--celeste); color: #fff;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  button:hover { background: var(--celeste-osc); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .error { color: #b3261e; font-size: 14px; margin-top: 10px; display: none; }
+
+  .gracias { display: none; text-align: center; padding: 30px 6px; }
+  .gracias .check {
+    width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
+    background: var(--celeste); color: #fff; font-size: 34px; display: grid; place-items: center;
+  }
+
+  .beneficios { padding: 120px 20px 56px; }
+  .beneficios h3 { font-weight: 900; font-size: 26px; text-transform: lowercase; color: var(--azul); margin: 0 0 22px; }
+  .bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .b { background: #fff; border-radius: 14px; padding: 20px; border: 1px solid var(--linea); }
+  .b b { display: block; font-size: 17px; margin-bottom: 4px; color: var(--azul); }
+  .b span { color: var(--gris); font-size: 15px; }
+
+  .faq { padding: 0 20px 56px; }
+  .faq h3 { font-weight: 900; font-size: 26px; text-transform: lowercase; color: var(--azul); margin: 0 0 16px; }
+  details { background: #fff; border: 1px solid var(--linea); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+  summary { font-weight: 700; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--gris); }
+
+  footer { background: var(--azul); color: #fff; padding: 28px 20px; font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  footer a { color: #fff; }
+  footer .logo { height: 24px; }
+
+  @media (max-width: 820px) {
+    .hero { padding-bottom: 40px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; margin-top: 32px; }
+    .card { margin-bottom: 0; padding: 22px; }
+    .beneficios { padding-top: 48px; }
+    .bgrid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) { .fila { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a href="https://techdrop.uy"><img class="logo" src="logo-blanco.png" alt="techdrop"></a>
+
+    <div class="hero-grid">
+      <div>
+        <h1>el beneficio tecnológico para tu equipo. <span>sin costo para tu empresa.</span></h1>
+        <p class="bajada">TechDrop es una tienda de tecnología exclusiva para colaboradores de empresas adheridas. Adherir tu empresa es gratis y lleva un minuto.</p>
+        <ol class="pasos">
+          <li><span class="num">1</span><div><b>Tu empresa se adhiere</b><small>Completás este formulario. Sin costo ni contrato.</small></div></li>
+          <li><span class="num">2</span><div><b>Recibe un código</b><small>Te lo mandamos junto con un kit listo para comunicarlo al equipo.</small></div></li>
+          <li><span class="num">3</span><div><b>Tu equipo compra con precios exclusivos</b><small>Notebooks, celulares, consolas, audio y más en techdrop.uy.</small></div></li>
+        </ol>
+      </div>
+
+      <div class="card" id="formulario">
+        <form id="form" novalidate>
+          <h2>adherí tu empresa</h2>
+          <p class="sub">Te contactamos para darte el código de tu empresa.</p>
+
+          <div class="campo">
+            <label for="empresa">Nombre de la empresa</label>
+            <input id="empresa" name="empresa" required autocomplete="organization">
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="rubro">Rubro</label>
+              <select id="rubro" name="rubro" required>
+                <option value="">Elegí una opción</option>
+                <option>Software y tecnología</option>
+                <option>Call center / BPO</option>
+                <option>Banca, finanzas y seguros</option>
+                <option>Comercio y retail</option>
+                <option>Industria</option>
+                <option>Salud</option>
+                <option>Educación</option>
+                <option>Servicios profesionales</option>
+                <option>Sector público</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="empleados">Cantidad de colaboradores</label>
+              <select id="empleados" name="empleados" required>
+                <option value="">Elegí una opción</option>
+                <option>Menos de 20</option>
+                <option>20 a 49</option>
+                <option>50 a 199</option>
+                <option>200 a 499</option>
+                <option>500 o más</option>
+              </select>
+            </div>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="rut">RUT <span class="opc">(opcional)</span></label>
+              <input id="rut" name="rut" inputmode="numeric">
+            </div>
+            <div class="campo">
+              <label for="departamento">Departamento</label>
+              <select id="departamento" name="departamento">
+                <option>Montevideo</option><option>Artigas</option><option>Canelones</option><option>Cerro Largo</option>
+                <option>Colonia</option><option>Durazno</option><option>Flores</option><option>Florida</option>
+                <option>Lavalleja</option><option>Maldonado</option><option>Paysandú</option><option>Río Negro</option>
+                <option>Rivera</option><option>Rocha</option><option>Salto</option><option>San José</option>
+                <option>Soriano</option><option>Tacuarembó</option><option>Treinta y Tres</option><option>Todo el país</option>
+              </select>
+            </div>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="contacto">Tu nombre</label>
+              <input id="contacto" name="contacto" required autocomplete="name">
+            </div>
+            <div class="campo">
+              <label for="cargo">Cargo</label>
+              <input id="cargo" name="cargo" placeholder="Ej.: Jefa de RRHH" autocomplete="organization-title">
+            </div>
+          </div>
+          <div class="fila">
+            <div class="campo">
+              <label for="email">Email de trabajo</label>
+              <input id="email" name="email" type="email" required autocomplete="email">
+            </div>
+            <div class="campo">
+              <label for="telefono">Teléfono o WhatsApp</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+            </div>
+          </div>
+          <div class="campo">
+            <label for="origen">¿Cómo nos conociste? <span class="opc">(opcional)</span></label>
+            <select id="origen" name="origen">
+              <option value="">Elegí una opción</option>
+              <option>LinkedIn</option>
+              <option>Instagram</option>
+              <option>Me lo pidió alguien del equipo</option>
+              <option>Recomendación de otra empresa</option>
+              <option>Mail de TechDrop</option>
+              <option>Evento o gremial</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="comentarios">Comentarios <span class="opc">(opcional)</span></label>
+            <textarea id="comentarios" name="comentarios" placeholder="¿Algo que quieras contarnos o preguntarnos?"></textarea>
+          </div>
+
+          <div class="oculto" aria-hidden="true">
+            <label for="sitio_web">No completar</label>
+            <input id="sitio_web" name="sitio_web" tabindex="-1" autocomplete="off">
+          </div>
+
+          <label class="acepto">
+            <input type="checkbox" id="acepto" required>
+            <span>Acepto que TechDrop use estos datos para contactarme sobre la adhesión de mi empresa.</span>
+          </label>
+
+          <button type="submit" id="enviar">Quiero adherir mi empresa</button>
+          <div class="error" id="error"></div>
+        </form>
+
+        <div class="gracias" id="gracias">
+          <div class="check">✓</div>
+          <h2>¡listo, gracias!</h2>
+          <p class="sub">Recibimos tu solicitud. Te vamos a escribir para darte el código de tu empresa y el kit para comunicarlo al equipo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="beneficios">
+  <div class="wrap">
+    <h3>por qué sumar a tu empresa</h3>
+    <div class="bgrid">
+      <div class="b"><b>Costo cero</b><span>La empresa no paga nada. Ni adhesión, ni mensualidad, ni mínimos.</span></div>
+      <div class="b"><b>Sin trabajo extra para RRHH</b><span>Te damos el código y el mail listo para mandar. Nosotros atendemos las compras y el soporte.</span></div>
+      <div class="b"><b>Un beneficio que se usa</b><span>Tecnología a precio preferencial, para oficina, planta o remoto, en todo el país.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h3>preguntas frecuentes</h3>
+    <details><summary>¿Cuánto le cuesta a la empresa?</summary><p>Nada. La adhesión es gratuita y no hay compromiso de compra.</p></details>
+    <details><summary>¿Qué tiene que hacer RRHH?</summary><p>Solo compartir el código con el equipo. Te mandamos el mail, un afiche y un mensaje de WhatsApp listos para usar.</p></details>
+    <details><summary>¿Quién puede comprar?</summary><p>Las personas que trabajan en la empresa adherida, registrándose en techdrop.uy con el código de su empresa.</p></details>
+    <details><summary>¿Qué productos hay?</summary><p>Notebooks, celulares, consolas y gaming, audio y más, con precios exclusivos para colaboradores.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img class="logo" src="logo-blanco.png" alt="techdrop">
+    <span>¿Dudas? Escribinos o visitá <a href="https://techdrop.uy">techdrop.uy</a></span>
+  </div>
+</footer>
+
+<script>
+  // Pegar acá la URL de la aplicación web de Apps Script (termina en /exec)
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbz2O6D3aJYL-uNiLwkP6ev9dZIFiQJuj74tzqY5v5W9TTMVNPJbZfjAwzDaWGiFsGkL/exec';
+
+  const form = document.getElementById('form');
+  const btn = document.getElementById('enviar');
+  const err = document.getElementById('error');
+
+  function mostrarError(msg) { err.textContent = msg; err.style.display = 'block'; }
+
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    err.style.display = 'none';
+
+    const faltan = [...form.querySelectorAll('[required]')].filter(el =>
+      el.type === 'checkbox' ? !el.checked : !el.value.trim());
+    if (faltan.length) {
+      faltan[0].focus();
+      return mostrarError(faltan[0].id === 'acepto'
+        ? 'Marcá la casilla para poder contactarte.'
+        : 'Completá los campos obligatorios.');
+    }
+    const email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      form.email.focus();
+      return mostrarError('Revisá el email, parece que tiene un error.');
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando…';
+    try {
+      const datos = new URLSearchParams(new FormData(form));
+      await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body: datos });
+      form.style.display = 'none';
+      document.getElementById('gracias').style.display = 'block';
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = 'Quiero adherir mi empresa';
+      mostrarError('No pudimos enviar el formulario. Probá de nuevo en un momento.');
+    }
+  });
+</script>
+</body>
+</html>
